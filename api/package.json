@@ -1,0 +1,10 @@
+{
+  "name": "api",
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.3"
+  },
+  "scripts": {
+    "dev": "node index.js"
+  }
+}

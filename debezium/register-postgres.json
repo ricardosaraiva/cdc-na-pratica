@@ -1,0 +1,14 @@
+{
+  "name": "sales-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "admin",
+    "database.password": "admin",
+    "database.dbname": "salesdb",
+    "topic.prefix": "sales",
+    "table.include.list": "public.sales",
+    "plugin.name": "pgoutput"
+  }
+}

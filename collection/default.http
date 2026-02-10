@@ -1,0 +1,7 @@
+POST http://localhost:3025/sales
+Content-Type: application/json
+
+{
+  "product": "Notebook",
+  "amount": 4500
+}

@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:18.1
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: salesdb
+    command: >
+      postgres -c wal_level=logical
+    ports:
+      - "5435:5432"
+
+  mongo:
+    image: mongo:8.2.3
+    ports:
+      - "27017:27017"
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.7
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  debezium:
+    image: debezium/connect:2.5
+    depends_on:
+      - kafka
+      - postgres
+    ports:
+      - "8083:8083"
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: 1
+      CONFIG_STORAGE_TOPIC: debezium_configs
+      OFFSET_STORAGE_TOPIC: debezium_offsets
+      STATUS_STORAGE_TOPIC: debezium_status
+
+  api:
+    image: node:25-alpine
+    depends_on:
+      - postgres
+    command: npm run dev
+    working_dir: /var/api
+    volumes:
+      - ./api:/var/api
+    ports:
+      - "3025:3000"
+
+  consumer:
+    image: node:25-alpine
+    command: npm run dev
+    volumes:
+      - ./consumer:/var/consumer
+    working_dir: /var/consumer
+    depends_on:
+      - kafka
+      - mongo
