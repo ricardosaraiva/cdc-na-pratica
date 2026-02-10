@@ -1,0 +1,28 @@
+{
+  "before": null,
+  "after": {
+    "id": 13,
+    "product": "Notebook",
+    "amount": 4500
+  },
+  "source": {
+    "version": "2.5.4.Final",
+    "connector": "postgresql",
+    "name": "sales",
+    "ts_ms": 1770729902763,
+    "snapshot": "false",
+    "db": "salesdb",
+    "sequence": [
+      "29782880",
+      "29782936"
+    ],
+    "schema": "public",
+    "table": "sales",
+    "txId": 806,
+    "lsn": 29782936,
+    "xmin": null
+  },
+  "op": "c",
+  "ts_ms": 1770729902821,
+  "transaction": null
+}
